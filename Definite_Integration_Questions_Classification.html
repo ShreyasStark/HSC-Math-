@@ -1,0 +1,612 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Definite Integration Questions Classification</title>
+    <style>
+        body {
+            font-family: 'Arial', 'Calibri', sans-serif;
+            margin: 40px;
+            line-height: 1.8;
+            position: relative;
+        }
+
+        /* PROMINENT Watermark styling */
+        body::before {
+            content: "Shreyas Sir";
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%) rotate(-45deg);
+            font-size: 140px;
+            font-weight: bold;
+            color: rgba(180, 180, 180, 0.20);
+            z-index: -1;
+            white-space: nowrap;
+            pointer-events: none;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.1);
+        }
+
+        body::after {
+            content: "Shreyas Sir";
+            position: fixed;
+            top: 20%;
+            left: 25%;
+            transform: rotate(-45deg);
+            font-size: 110px;
+            font-weight: bold;
+            color: rgba(180, 180, 180, 0.18);
+            z-index: -1;
+            white-space: nowrap;
+            pointer-events: none;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.1);
+        }
+
+        .watermark {
+            position: fixed;
+            font-size: 100px;
+            font-weight: bold;
+            color: rgba(180, 180, 180, 0.18);
+            z-index: -1;
+            white-space: nowrap;
+            pointer-events: none;
+            transform: rotate(-45deg);
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.1);
+        }
+
+        .wm1 { top: 10%; left: 10%; font-size: 95px; }
+        .wm2 { top: 35%; left: 65%; font-size: 105px; }
+        .wm3 { top: 60%; left: 20%; font-size: 100px; }
+        .wm4 { top: 80%; left: 60%; font-size: 95px; }
+        .wm5 { top: 70%; left: 75%; font-size: 90px; }
+        .wm6 { top: 25%; left: 80%; font-size: 85px; }
+
+        h1 {
+            color: #2c3e50;
+            text-align: center;
+            border-bottom: 4px solid #3498db;
+            padding-bottom: 15px;
+            font-size: 28px;
+        }
+        h2 {
+            color: #2980b9;
+            margin-top: 35px;
+            border-bottom: 3px solid #ecf0f1;
+            padding-bottom: 8px;
+            font-size: 22px;
+        }
+        h3 {
+            color: #16a085;
+            margin-top: 25px;
+            font-size: 18px;
+        }
+        .question {
+            background-color: #f9f9f9;
+            padding: 15px 20px;
+            margin: 15px 0;
+            border-left: 5px solid #3498db;
+            font-size: 16px;
+        }
+        .page-ref {
+            color: #7f8c8d;
+            font-style: italic;
+            font-size: 0.9em;
+            margin-top: 5px;
+        }
+        .method-desc {
+            background-color: #e8f8f5;
+            padding: 15px;
+            margin: 15px 0;
+            border-radius: 5px;
+            border-left: 4px solid #1abc9c;
+        }
+
+        /* Fraction styling */
+        .frac {
+            display: inline-block;
+            vertical-align: middle;
+            text-align: center;
+            font-size: 0.95em;
+        }
+        .frac > span {
+            display: block;
+            padding: 0.05em;
+        }
+        .frac .top {
+            border-bottom: 1.2px solid #000;
+            padding-bottom: 0.15em;
+        }
+        .frac .bottom {
+            padding-top: 0.15em;
+        }
+
+        /* Square root styling */
+        .sqrt {
+            position: relative;
+            display: inline-block;
+            padding: 0 0.3em 0 0.5em;
+        }
+        .sqrt::before {
+            content: "√";
+            position: relative;
+            font-size: 1.3em;
+            margin-right: 0.1em;
+        }
+        .sqrt-content {
+            text-decoration: overline;
+            text-decoration-thickness: 1.2px;
+        }
+
+        /* Integral sign with limits */
+        .int {
+            font-size: 1.6em;
+            font-style: italic;
+            vertical-align: middle;
+            margin-right: 0.1em;
+        }
+
+        /* Limits styling - for definite integrals */
+        .limits {
+            position: relative;
+            display: inline-block;
+            vertical-align: middle;
+            margin: 0 0.3em;
+        }
+        .limits .int-sign {
+            font-size: 2.2em;
+            font-style: italic;
+            display: inline-block;
+        }
+        .limits .upper {
+            position: absolute;
+            top: -0.6em;
+            left: 0.4em;
+            font-size: 0.55em;
+            font-style: normal;
+        }
+        .limits .lower {
+            position: absolute;
+            bottom: -0.6em;
+            left: 0.4em;
+            font-size: 0.55em;
+            font-style: normal;
+        }
+
+        hr {
+            border: none;
+            border-top: 2px solid #bdc3c7;
+            margin: 25px 0;
+        }
+
+        .property-box {
+            background-color: #fff3cd;
+            padding: 15px;
+            border-left: 5px solid #ffc107;
+            margin: 20px 0;
+        }
+
+        .footer {
+            text-align: center;
+            margin-top: 50px;
+            padding: 20px;
+            background-color: #ecf0f1;
+            border-top: 3px solid #3498db;
+            font-size: 16px;
+            color: #2c3e50;
+        }
+
+        @media print {
+            .watermark, body::before, body::after {
+                display: block !important;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<!-- Additional PROMINENT watermarks -->
+<div class="watermark wm1">Shreyas Sir</div>
+<div class="watermark wm2">Shreyas Sir</div>
+<div class="watermark wm3">Shreyas Sir</div>
+<div class="watermark wm4">Shreyas Sir</div>
+<div class="watermark wm5">Shreyas Sir</div>
+<div class="watermark wm6">Shreyas Sir</div>
+
+<h1>DEFINITE INTEGRATION QUESTIONS - CLASSIFICATION BY TYPE</h1>
+
+<h2>TYPE 1: BASIC EVALUATION (Direct Application)</h2>
+
+<div class="method-desc">
+These questions involve direct application of the fundamental theorem of integral calculus:<br>
+<span class="limits"><span class="int-sign">∫</span><span class="upper">b</span><span class="lower">a</span></span> f(x) dx = [φ(x)]<sub>a</sub><sup>b</sup> = φ(b) - φ(a)
+</div>
+
+<h3>PDF Page 1, Question 1 (Example 1):</h3>
+
+<div class="question">
+<strong>i)</strong> <span class="limits"><span class="int-sign">∫</span><span class="upper">3</span><span class="lower">2</span></span> x<sup>4</sup> dx
+<div class="page-ref">Method: Direct evaluation using standard formula</div>
+</div>
+
+<div class="question">
+<strong>ii)</strong> <span class="limits"><span class="int-sign">∫</span><span class="upper">1</span><span class="lower">0</span></span> <span class="frac"><span class="top">1</span><span class="bottom">2x + 5</span></span> dx
+<div class="page-ref">Method: Logarithmic integration</div>
+</div>
+
+<div class="question">
+<strong>iii)</strong> <span class="limits"><span class="int-sign">∫</span><span class="upper">1</span><span class="lower">0</span></span> <span class="frac"><span class="top">1</span><span class="bottom"><span class="sqrt"><span class="sqrt-content">1 + x</span></span> + <span class="sqrt"><span class="sqrt-content">x</span></span></span></span> dx
+<div class="page-ref">Method: Rationalize denominator first</div>
+</div>
+
+<hr>
+
+<h2>TYPE 2: FIND THE VALUE OF 'a' (Given Integral Value)</h2>
+
+<div class="method-desc">
+Given the value of a definite integral, find the unknown limit 'a'.<br>
+Method: Evaluate the integral, equate to given value, solve for 'a'.
+</div>
+
+<h3>PDF Page 2, Question 2 (Examples 1-4):</h3>
+
+<div class="question">
+<strong>Example 1:</strong> If <span class="limits"><span class="int-sign">∫</span><span class="upper">1</span><span class="lower">0</span></span> (3x² + 2x + a) dx = 0, find a.
+<div class="page-ref">Method: Evaluate integral, equate to 0, solve for a</div>
+</div>
+
+<div class="question">
+<strong>Example 2:</strong> If <span class="limits"><span class="int-sign">∫</span><span class="upper">a</span><span class="lower">0</span></span> 3x² dx = 8, find the value of a.
+<div class="page-ref">Method: Evaluate integral with upper limit 'a', solve equation</div>
+</div>
+
+<div class="question">
+<strong>Example 3:</strong> <span class="limits"><span class="int-sign">∫</span><span class="upper">b</span><span class="lower">a</span></span> x³ dx = 0 and <span class="limits"><span class="int-sign">∫</span><span class="upper">b</span><span class="lower">a</span></span> x² dx = <span class="frac"><span class="top">2</span><span class="bottom">3</span></span>. Find the values of a and b.
+<div class="page-ref">Method: Two equations, two unknowns - solve simultaneously</div>
+</div>
+
+<div class="question">
+<strong>Example 4:</strong> If <span class="limits"><span class="int-sign">∫</span><span class="upper">α</span><span class="lower">0</span></span> 4x³ dx = 16, find α.
+<div class="page-ref">Method: Evaluate and solve for α</div>
+</div>
+
+<hr>
+
+<h2>TYPE 3: PROVE THAT (Verification Type)</h2>
+
+<div class="method-desc">
+Prove a given result by evaluating both sides independently.
+</div>
+
+<h3>PDF Page 2, Question 2 (Example 5):</h3>
+
+<div class="question">
+<strong>Example 5:</strong> If f(x) = a + bx + cx², show that<br>
+<span class="limits"><span class="int-sign">∫</span><span class="upper">1</span><span class="lower">0</span></span> f(x) dx = <span class="frac"><span class="top">1</span><span class="bottom">6</span></span>[f(0) + 4f(<span class="frac"><span class="top">1</span><span class="bottom">2</span></span>) + f(1)]
+<div class="page-ref">Method: Evaluate LHS by integration, evaluate RHS by substitution, prove equality</div>
+</div>
+
+<hr>
+
+<h2>TYPE 4: COMPLETING THE SQUARE</h2>
+
+<div class="method-desc">
+For integrals with quadratic expressions in denominator, complete the square to convert to standard form.
+</div>
+
+<h3>PDF Page 3, Question 3 (Example 1):</h3>
+
+<div class="question">
+<strong>Example 1:</strong> <span class="limits"><span class="int-sign">∫</span><span class="upper">2</span><span class="lower">0</span></span> <span class="frac"><span class="top">1</span><span class="bottom">4 + x - x²</span></span> dx
+<div class="page-ref">Method: Complete square: 4 + x - x² = -(x² - x - 4) = -[(x - <span class="frac"><span class="top">1</span><span class="bottom">2</span></span>)² - <span class="frac"><span class="top">17</span><span class="bottom">4</span></span>]<br>
+Use formula: <span class="int">∫</span><span class="frac"><span class="top">1</span><span class="bottom">a² - x²</span></span> dx = <span class="frac"><span class="top">1</span><span class="bottom">2a</span></span> log|<span class="frac"><span class="top">a + x</span><span class="bottom">a - x</span></span>| + c</div>
+</div>
+
+<hr>
+
+<h2>TYPE 5: COMPLETING SQUARE IN SQUARE ROOT</h2>
+
+<div class="method-desc">
+For integrals with square root containing quadratic expressions.
+</div>
+
+<h3>PDF Page 3, Question 3 (Example 2):</h3>
+
+<div class="question">
+<strong>Example 2:</strong> <span class="limits"><span class="int-sign">∫</span><span class="upper">4</span><span class="lower">0</span></span> <span class="frac"><span class="top">dx</span><span class="bottom"><span class="sqrt"><span class="sqrt-content">x² + 2x + 3</span></span></span></span>
+<div class="page-ref">Method: Complete square: x² + 2x + 3 = (x + 1)² + 2<br>
+Use formula: <span class="int">∫</span><span class="frac"><span class="top">1</span><span class="bottom"><span class="sqrt"><span class="sqrt-content">x² + a²</span></span></span></span> dx = log|x + <span class="sqrt"><span class="sqrt-content">x² + a²</span></span>| + c</div>
+</div>
+
+<hr>
+
+<h2>TYPE 6: INTEGRATION BY PARTS (u·v TYPE)</h2>
+
+<div class="method-desc">
+Use integration by parts formula for definite integrals:<br>
+<span class="limits"><span class="int-sign">∫</span><span class="upper">b</span><span class="lower">a</span></span> u·v dx = [u<span class="int">∫</span>v dx]<sub>a</sub><sup>b</sup> - <span class="limits"><span class="int-sign">∫</span><span class="upper">b</span><span class="lower">a</span></span> [<span class="frac"><span class="top">du</span><span class="bottom">dx</span></span> · <span class="int">∫</span>v dx] dx
+</div>
+
+<h3>PDF Page 4, Question 4 (Examples 1-2):</h3>
+
+<div class="question">
+<strong>Example 1:</strong> <span class="limits"><span class="int-sign">∫</span><span class="upper">2</span><span class="lower">1</span></span> log x dx
+<div class="page-ref">Method: Take u = log x, v = 1<br>
+First function: log x (Logarithmic), Second function: 1</div>
+</div>
+
+<div class="question">
+<strong>Example 2:</strong> <span class="limits"><span class="int-sign">∫</span><span class="upper">2</span><span class="lower">1</span></span> <span class="frac"><span class="top">log x</span><span class="bottom">x²</span></span> dx
+<div class="page-ref">Method: Take u = log x, v = <span class="frac"><span class="top">1</span><span class="bottom">x²</span></span><br>
+Apply integration by parts</div>
+</div>
+
+<hr>
+
+<h2>TYPE 7: PARTIAL FRACTIONS</h2>
+
+<div class="method-desc">
+Express rational function as sum of simpler fractions, then integrate.
+</div>
+
+<h3>PDF Page 4-5, Question 5 (Examples 1-2):</h3>
+
+<div class="question">
+<strong>Example 1:</strong> <span class="limits"><span class="int-sign">∫</span><span class="upper">2</span><span class="lower">1</span></span> <span class="frac"><span class="top">1</span><span class="bottom">(x + 1)(x + 3)</span></span> dx
+<div class="page-ref">Method: Express <span class="frac"><span class="top">1</span><span class="bottom">(x + 1)(x + 3)</span></span> = <span class="frac"><span class="top">A</span><span class="bottom">x + 1</span></span> + <span class="frac"><span class="top">B</span><span class="bottom">x + 3</span></span><br>
+Find A and B, then integrate</div>
+</div>
+
+<div class="question">
+<strong>Example 2:</strong> <span class="limits"><span class="int-sign">∫</span><span class="upper">3</span><span class="lower">1</span></span> <span class="frac"><span class="top">1</span><span class="bottom">x(1 + x²)</span></span> dx
+<div class="page-ref">Method: Use partial fractions: <span class="frac"><span class="top">1</span><span class="bottom">x(1 + x²)</span></span> = <span class="frac"><span class="top">A</span><span class="bottom">x</span></span> + <span class="frac"><span class="top">Bx + C</span><span class="bottom">1 + x²</span></span></div>
+</div>
+
+<hr>
+
+<h2>TYPE 8: PROPERTIES OF DEFINITE INTEGRALS</h2>
+
+<div class="method-desc">
+<strong>8 Important Properties (PDF Page 6):</strong>
+</div>
+
+<div class="property-box">
+<strong>Property 1:</strong> <span class="limits"><span class="int-sign">∫</span><span class="upper">a</span><span class="lower">a</span></span> f(x) dx = 0
+</div>
+
+<div class="property-box">
+<strong>Property 2:</strong> <span class="limits"><span class="int-sign">∫</span><span class="upper">b</span><span class="lower">a</span></span> f(x) dx = -<span class="limits"><span class="int-sign">∫</span><span class="upper">a</span><span class="lower">b</span></span> f(x) dx
+</div>
+
+<div class="property-box">
+<strong>Property 3:</strong> <span class="limits"><span class="int-sign">∫</span><span class="upper">b</span><span class="lower">a</span></span> f(x) dx = <span class="limits"><span class="int-sign">∫</span><span class="upper">b</span><span class="lower">a</span></span> f(t) dt (Variable change)
+</div>
+
+<div class="property-box">
+<strong>Property 4:</strong> <span class="limits"><span class="int-sign">∫</span><span class="upper">b</span><span class="lower">a</span></span> f(x) dx = <span class="limits"><span class="int-sign">∫</span><span class="upper">c</span><span class="lower">a</span></span> f(x) dx + <span class="limits"><span class="int-sign">∫</span><span class="upper">b</span><span class="lower">c</span></span> f(x) dx, where a &lt; c &lt; b
+</div>
+
+<div class="property-box">
+<strong>Property 5:</strong> <span class="limits"><span class="int-sign">∫</span><span class="upper">b</span><span class="lower">a</span></span> f(x) dx = <span class="limits"><span class="int-sign">∫</span><span class="upper">b</span><span class="lower">a</span></span> f(a + b - x) dx
+</div>
+
+<div class="property-box">
+<strong>Property 6:</strong> <span class="limits"><span class="int-sign">∫</span><span class="upper">a</span><span class="lower">0</span></span> f(x) dx = <span class="limits"><span class="int-sign">∫</span><span class="upper">a</span><span class="lower">0</span></span> f(a - x) dx
+</div>
+
+<div class="property-box">
+<strong>Property 7:</strong> <span class="limits"><span class="int-sign">∫</span><span class="upper">2a</span><span class="lower">0</span></span> f(x) dx = <span class="limits"><span class="int-sign">∫</span><span class="upper">a</span><span class="lower">0</span></span> f(x) dx + <span class="limits"><span class="int-sign">∫</span><span class="upper">a</span><span class="lower">0</span></span> f(2a - x) dx<br>
+= 2<span class="limits"><span class="int-sign">∫</span><span class="upper">a</span><span class="lower">0</span></span> f(x) dx, if f(2a - x) = f(x)
+</div>
+
+<div class="property-box">
+<strong>Property 8:</strong> <span class="limits"><span class="int-sign">∫</span><span class="upper">a</span><span class="lower">-a</span></span> f(x) dx = 2<span class="limits"><span class="int-sign">∫</span><span class="upper">a</span><span class="lower">0</span></span> f(x) dx, if f is even function [f(-x) = f(x)]<br>
+= 0, if f is odd function [f(-x) = -f(x)]
+</div>
+
+<h3>Questions Based on Properties (PDF Page 6-7):</h3>
+
+<div class="question">
+<strong>Question 1:</strong> <span class="limits"><span class="int-sign">∫</span><span class="upper">1</span><span class="lower">-1</span></span> f(x) dx where f(x) = {1 - 2x, x ≤ 0; 1 + 2x, x &gt; 0}
+<div class="page-ref">Property Used: Split at x = 0 (Property 4)</div>
+</div>
+
+<div class="question">
+<strong>Question 2:</strong> <span class="limits"><span class="int-sign">∫</span><span class="upper">1</span><span class="lower">0</span></span> x(1 - x)<sup>n</sup> dx
+<div class="page-ref">Property Used: Property 6, substitute f(a - x)</div>
+</div>
+
+<div class="question">
+<strong>Question 3:</strong> <span class="limits"><span class="int-sign">∫</span><span class="upper">3</span><span class="lower">0</span></span> <span class="frac"><span class="top"><span class="sqrt"><span class="sqrt-content">x + 4</span></span></span><span class="bottom"><span class="sqrt"><span class="sqrt-content">x + 4</span></span> + <span class="sqrt"><span class="sqrt-content">7 - x</span></span></span></span> dx
+<div class="page-ref">Property Used: Property 5, f(a + b - x)<br>
+<strong>STANDARD QUESTION TYPE</strong></div>
+</div>
+
+<hr>
+
+<h2>TYPE 9: STANDARD PROPERTY QUESTIONS (Based on Question 4, Page 7)</h2>
+
+<div class="method-desc">
+<strong>Standard Result:</strong> <span class="limits"><span class="int-sign">∫</span><span class="upper">b</span><span class="lower">a</span></span> <span class="frac"><span class="top">f(x)</span><span class="bottom">f(x) + f(a + b - x)</span></span> dx = <span class="frac"><span class="top">b - a</span><span class="bottom">2</span></span>
+</div>
+
+<h3>PDF Page 7, Question 4 (Standard Formula):</h3>
+
+<div class="question">
+<strong>Question 4:</strong> <span class="limits"><span class="int-sign">∫</span><span class="upper">b</span><span class="lower">a</span></span> <span class="frac"><span class="top">f(x)</span><span class="bottom">f(x) + f(a + b - x)</span></span> dx
+<div class="page-ref">Method: Apply Property 5, add original and transformed integrals<br>
+Result: = <span class="frac"><span class="top">b - a</span><span class="bottom">2</span></span></div>
+</div>
+
+<h3>PDF Page 7, Question 5 (Based on Standard Formula):</h3>
+
+<div class="question">
+<strong>Question 5:</strong> <span class="limits"><span class="int-sign">∫</span><span class="upper">7</span><span class="lower">4</span></span> <span class="frac"><span class="top">(11 - x²)</span><span class="bottom">x² + (11 - x²)</span></span> dx
+<div class="page-ref">Method: This is of form <span class="frac"><span class="top">f(x)</span><span class="bottom">f(x) + f(a + b - x)</span></span> where a = 4, b = 7<br>
+Here f(x) = x², f(11 - x) = (11 - x)²<br>
+Direct result: = <span class="frac"><span class="top">7 - 4</span><span class="bottom">2</span></span> = <span class="frac"><span class="top">3</span><span class="bottom">2</span></span></div>
+</div>
+
+<hr>
+
+<h2>EXERCISE QUESTIONS CLASSIFICATION</h2>
+
+<h3>Exercise 6.1 (PDF Page 5):</h3>
+
+<div class="question">
+<strong>Questions 1-6:</strong> Basic evaluation using standard formulas
+</div>
+
+<div class="question">
+<strong>Questions 7-8:</strong> Find value of 'a' type
+</div>
+
+<div class="question">
+<strong>Questions 9-10:</strong> Rationalization / Completing square
+</div>
+
+<div class="question">
+<strong>Question 11:</strong> Integration by parts (log x type)
+</div>
+
+<h3>Exercise 6.2 (PDF Page 8):</h3>
+
+<div class="question">
+<strong>All questions (1-8):</strong> Application of properties of definite integrals
+</div>
+
+<h3>Miscellaneous Exercise (PDF Pages 8-10):</h3>
+
+<div class="question">
+<strong>Section I:</strong> Multiple choice questions - Mixed types
+</div>
+
+<div class="question">
+<strong>Section II:</strong> Fill in the blanks - Mixed types
+</div>
+
+<div class="question">
+<strong>Section III:</strong> True/False - Properties verification
+</div>
+
+<div class="question">
+<strong>Section IV:</strong> Solve the following:
+<ul>
+<li>Questions 1-2: Partial fractions</li>
+<li>Question 3: Integration by parts</li>
+<li>Question 4: Integration by parts</li>
+<li>Question 5: Integration by parts with e<sup>x</sup></li>
+<li>Questions 6-10: Completing square / Standard formulas</li>
+<li>Questions 11-20: Mixed - All types</li>
+</ul>
+</div>
+
+<hr>
+
+<h2>HOW TO IDENTIFY THE TYPE:</h2>
+
+<div class="property-box">
+<ol>
+<li><strong>Simple polynomial or standard form?</strong> → Basic evaluation (Type 1)</li>
+
+<li><strong>Given integral value, find limit?</strong> → Find value of 'a' (Type 2)</li>
+
+<li><strong>Asked to prove equality?</strong> → Prove that type (Type 3)</li>
+
+<li><strong>Quadratic in denominator?</strong> → Complete the square (Type 4)</li>
+
+<li><strong>Quadratic under square root?</strong> → Complete square in root (Type 5)</li>
+
+<li><strong>Product of two functions (log, polynomial)?</strong> → Integration by parts (Type 6)</li>
+
+<li><strong>Rational function with factorable denominator?</strong> → Partial fractions (Type 7)</li>
+
+<li><strong>Form: <span class="frac"><span class="top"><span class="sqrt"><span class="sqrt-content">x + a</span></span></span><span class="bottom"><span class="sqrt"><span class="sqrt-content">x + a</span></span> + <span class="sqrt"><span class="sqrt-content">b - x</span></span></span></span>?</strong> → Property 5 (Standard type)</li>
+
+<li><strong>Form: <span class="frac"><span class="top">f(x)</span><span class="bottom">f(x) + f(a+b-x)</span></span>?</strong> → Standard result = <span class="frac"><span class="top">b-a</span><span class="bottom">2</span></span> (Type 9)</li>
+
+<li><strong>Even/Odd function over symmetric interval?</strong> → Property 8</li>
+
+<li><strong>Need to use f(a-x) = f(x)?</strong> → Property 6</li>
+
+<li><strong>Need to use f(2a-x)?</strong> → Property 7</li>
+</ol>
+</div>
+
+<hr>
+
+<h2>IMPORTANT STANDARD RESULTS TO REMEMBER:</h2>
+
+<div class="property-box">
+<strong>1.</strong> <span class="limits"><span class="int-sign">∫</span><span class="upper">b</span><span class="lower">a</span></span> <span class="frac"><span class="top">f(x)</span><span class="bottom">f(x) + f(a + b - x)</span></span> dx = <span class="frac"><span class="top">b - a</span><span class="bottom">2</span></span>
+</div>
+
+<div class="property-box">
+<strong>2.</strong> <span class="limits"><span class="int-sign">∫</span><span class="upper">a</span><span class="lower">0</span></span> <span class="frac"><span class="top"><span class="sqrt"><span class="sqrt-content">x</span></span></span><span class="bottom"><span class="sqrt"><span class="sqrt-content">x</span></span> + <span class="sqrt"><span class="sqrt-content">a - x</span></span></span></span> dx = <span class="frac"><span class="top">a</span><span class="bottom">2</span></span>
+</div>
+
+<div class="property-box">
+<strong>3.</strong> <span class="limits"><span class="int-sign">∫</span><span class="upper">a</span><span class="lower">-a</span></span> f(x) dx = 2<span class="limits"><span class="int-sign">∫</span><span class="upper">a</span><span class="lower">0</span></span> f(x) dx (if f is even)<br>
+= 0 (if f is odd)
+</div>
+
+<div class="property-box">
+<strong>4.</strong> <span class="limits"><span class="int-sign">∫</span><span class="upper">2a</span><span class="lower">0</span></span> f(x) dx = 2<span class="limits"><span class="int-sign">∫</span><span class="upper">a</span><span class="lower">0</span></span> f(x) dx [if f(2a - x) = f(x)]
+</div>
+
+<hr>
+
+<h2 style="text-align: center; color: #c0392b; margin-top: 50px;">8 PROPERTIES OF DEFINITE INTEGRALS - COMPLETE LIST</h2>
+
+<div class="property-box" style="border-left: 5px solid #e74c3c;">
+<strong>Property 1:</strong> <span class="limits"><span class="int-sign">∫</span><span class="upper">a</span><span class="lower">a</span></span> f(x) dx = 0
+<br><span style="color: #555; font-size: 0.9em;">If upper and lower limits are same, integral value is zero.</span>
+</div>
+
+<div class="property-box" style="border-left: 5px solid #e67e22;">
+<strong>Property 2:</strong> <span class="limits"><span class="int-sign">∫</span><span class="upper">b</span><span class="lower">a</span></span> f(x) dx = -<span class="limits"><span class="int-sign">∫</span><span class="upper">a</span><span class="lower">b</span></span> f(x) dx
+<br><span style="color: #555; font-size: 0.9em;">Interchanging limits changes the sign.</span>
+</div>
+
+<div class="property-box" style="border-left: 5px solid #f39c12;">
+<strong>Property 3:</strong> <span class="limits"><span class="int-sign">∫</span><span class="upper">b</span><span class="lower">a</span></span> f(x) dx = <span class="limits"><span class="int-sign">∫</span><span class="upper">b</span><span class="lower">a</span></span> f(t) dt = <span class="limits"><span class="int-sign">∫</span><span class="upper">b</span><span class="lower">a</span></span> f(z) dz
+<br><span style="color: #555; font-size: 0.9em;">Variable of integration can be changed (dummy variable).</span>
+</div>
+
+<div class="property-box" style="border-left: 5px solid #27ae60;">
+<strong>Property 4:</strong> <span class="limits"><span class="int-sign">∫</span><span class="upper">b</span><span class="lower">a</span></span> f(x) dx = <span class="limits"><span class="int-sign">∫</span><span class="upper">c</span><span class="lower">a</span></span> f(x) dx + <span class="limits"><span class="int-sign">∫</span><span class="upper">b</span><span class="lower">c</span></span> f(x) dx, where a &lt; c &lt; b
+<br><span style="color: #555; font-size: 0.9em;">Integral can be split at any intermediate point.</span>
+</div>
+
+<div class="property-box" style="border-left: 5px solid #16a085;">
+<strong>Property 5:</strong> <span class="limits"><span class="int-sign">∫</span><span class="upper">b</span><span class="lower">a</span></span> f(x) dx = <span class="limits"><span class="int-sign">∫</span><span class="upper">b</span><span class="lower">a</span></span> f(a + b - x) dx
+<br><span style="color: #555; font-size: 0.9em;">Very useful property - substitute x with (a + b - x).</span>
+</div>
+
+<div class="property-box" style="border-left: 5px solid #2980b9;">
+<strong>Property 6:</strong> <span class="limits"><span class="int-sign">∫</span><span class="upper">a</span><span class="lower">0</span></span> f(x) dx = <span class="limits"><span class="int-sign">∫</span><span class="upper">a</span><span class="lower">0</span></span> f(a - x) dx
+<br><span style="color: #555; font-size: 0.9em;">Special case of Property 5 when lower limit is 0. Replace x with (a - x).</span>
+</div>
+
+<div class="property-box" style="border-left: 5px solid #8e44ad;">
+<strong>Property 7:</strong> <span class="limits"><span class="int-sign">∫</span><span class="upper">2a</span><span class="lower">0</span></span> f(x) dx = <span class="limits"><span class="int-sign">∫</span><span class="upper">a</span><span class="lower">0</span></span> f(x) dx + <span class="limits"><span class="int-sign">∫</span><span class="upper">a</span><span class="lower">0</span></span> f(2a - x) dx
+<br><strong>Special case:</strong> = 2<span class="limits"><span class="int-sign">∫</span><span class="upper">a</span><span class="lower">0</span></span> f(x) dx, <strong>if f(2a - x) = f(x)</strong>
+<br><span style="color: #555; font-size: 0.9em;">When upper limit is double the lower limit and function is symmetric about x = a.</span>
+</div>
+
+<div class="property-box" style="border-left: 5px solid #c0392b;">
+<strong>Property 8:</strong> <span class="limits"><span class="int-sign">∫</span><span class="upper">a</span><span class="lower">-a</span></span> f(x) dx =
+<br><strong>Case 1:</strong> 2<span class="limits"><span class="int-sign">∫</span><span class="upper">a</span><span class="lower">0</span></span> f(x) dx, <strong>if f is EVEN function</strong> [f(-x) = f(x)]
+<br><strong>Case 2:</strong> 0, <strong>if f is ODD function</strong> [f(-x) = -f(x)]
+<br><span style="color: #555; font-size: 0.9em;">For symmetric limits around zero, check if function is even or odd.</span>
+<br><strong>Examples:</strong>
+<br>• Even functions: x², x⁴, cos x, |x|, x² + 5
+<br>• Odd functions: x, x³, sin x, x⁵, x³ + x
+</div>
+
+<div class="footer">
+<strong>Document prepared by Shreyas Sir for 12th Commerce Students - Definite Integration Chapter</strong><br>
+Date: 30-11-2025
+</div>
+
+</body>
+</html>

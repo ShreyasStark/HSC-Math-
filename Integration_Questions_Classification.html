@@ -1,0 +1,708 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Integration Questions Classification</title>
+    <style>
+        body {
+            font-family: 'Arial', 'Calibri', sans-serif;
+            margin: 40px;
+            line-height: 1.8;
+            position: relative;
+        }
+
+        /* Watermark styling */
+        body::before {
+            content: "Shreyas Sir";
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%) rotate(-45deg);
+            font-size: 120px;
+            color: rgba(200, 200, 200, 0.15);
+            z-index: -1;
+            white-space: nowrap;
+            pointer-events: none;
+        }
+
+        body::after {
+            content: "Shreyas Sir";
+            position: fixed;
+            top: 20%;
+            left: 30%;
+            transform: rotate(-45deg);
+            font-size: 100px;
+            color: rgba(200, 200, 200, 0.12);
+            z-index: -1;
+            white-space: nowrap;
+            pointer-events: none;
+        }
+
+        .watermark {
+            position: fixed;
+            font-size: 90px;
+            color: rgba(200, 200, 200, 0.12);
+            z-index: -1;
+            white-space: nowrap;
+            pointer-events: none;
+            transform: rotate(-45deg);
+        }
+
+        .wm1 { top: 15%; left: 15%; }
+        .wm2 { top: 40%; left: 60%; }
+        .wm3 { top: 65%; left: 25%; }
+        .wm4 { top: 85%; left: 55%; }
+
+        h1 {
+            color: #2c3e50;
+            text-align: center;
+            border-bottom: 3px solid #3498db;
+            padding-bottom: 10px;
+        }
+        h2 {
+            color: #2980b9;
+            margin-top: 30px;
+            border-bottom: 2px solid #ecf0f1;
+            padding-bottom: 5px;
+        }
+        h3 {
+            color: #16a085;
+            margin-top: 20px;
+        }
+        .question {
+            background-color: #f9f9f9;
+            padding: 15px 20px;
+            margin: 15px 0;
+            border-left: 4px solid #3498db;
+            font-size: 16px;
+        }
+        .page-ref {
+            color: #7f8c8d;
+            font-style: italic;
+            font-size: 0.9em;
+        }
+        .method-desc {
+            background-color: #e8f8f5;
+            padding: 15px;
+            margin: 10px 0;
+            border-radius: 5px;
+        }
+
+        /* Fraction styling */
+        .frac {
+            display: inline-block;
+            vertical-align: middle;
+            text-align: center;
+            font-size: 0.9em;
+        }
+        .frac > span {
+            display: block;
+            padding: 0.05em;
+        }
+        .frac .top {
+            border-bottom: 1px solid #000;
+            padding-bottom: 0.1em;
+        }
+        .frac .bottom {
+            padding-top: 0.1em;
+        }
+
+        /* Square root styling */
+        .sqrt {
+            position: relative;
+            display: inline-block;
+            padding: 0 0.3em 0 0.5em;
+        }
+        .sqrt::before {
+            content: "√";
+            position: relative;
+            font-size: 1.2em;
+            margin-right: 0.1em;
+        }
+        .sqrt-content {
+            text-decoration: overline;
+        }
+
+        /* Integral sign */
+        .int {
+            font-size: 1.5em;
+            font-style: italic;
+            vertical-align: middle;
+        }
+
+        hr {
+            border: none;
+            border-top: 1px solid #bdc3c7;
+            margin: 20px 0;
+        }
+
+        @media print {
+            .watermark, body::before, body::after {
+                display: block !important;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<!-- Additional watermarks -->
+<div class="watermark wm1">Shreyas Sir</div>
+<div class="watermark wm2">Shreyas Sir</div>
+<div class="watermark wm3">Shreyas Sir</div>
+<div class="watermark wm4">Shreyas Sir</div>
+
+<h1>INTEGRATION QUESTIONS - CLASSIFICATION BY METHOD</h1>
+
+<h2>METHOD 1: DIRECT INTEGRATION (STANDARD FORMULAS)</h2>
+
+<div class="method-desc">
+These questions can be solved by directly applying standard integration formulas like ∫x<sup>n</sup> dx, ∫e<sup>x</sup> dx, ∫<span class="frac"><span class="top">1</span><span class="bottom">x</span></span> dx, etc.
+</div>
+
+<h3>PDF Page 2, Textbook Page 117:</h3>
+
+<div class="question">
+<strong>Example 1:</strong> <span class="int">∫</span>(7x - 2)² dx
+</div>
+
+<div class="question">
+<strong>Example 2:</strong> <span class="int">∫</span>[11 - <span class="frac"><span class="top">t<sup>7</sup></span><span class="bottom">3<sup>7</sup></span></span> + (4t + 5)<sup>4</sup>] dt
+</div>
+
+<div class="question">
+<strong>Example 3:</strong> <span class="int">∫</span>[<span class="frac"><span class="top">1</span><span class="bottom">(6x - 5)³</span></span> - <span class="frac"><span class="top">1</span><span class="bottom">(8 - 3x)<sup>4</sup></span></span>] dx
+</div>
+
+<div class="question">
+<strong>Example 6:</strong> <span class="int">∫</span><span class="frac"><span class="top">1</span><span class="bottom">x²</span></span>(2x + 1)³ dx
+</div>
+
+<div class="question">
+<strong>Example 7:</strong> <span class="int">∫</span><span class="frac"><span class="top">5(x³ + 1)</span><span class="bottom">x² + 1</span></span> dx
+</div>
+
+<div class="question">
+<strong>Example 10:</strong> <span class="int">∫</span>(e<sup>a·log x</sup> + e<sup>x·log a</sup>) dx
+</div>
+
+<h3>PDF Page 3, Textbook Page 118:</h3>
+
+<div class="question">
+<strong>Example 5:</strong> <span class="int">∫</span>(x + <span class="frac"><span class="top">1</span><span class="bottom">x</span></span>)³ dx
+</div>
+
+<div class="question">
+<strong>Example 8:</strong> <span class="int">∫</span>x³(2 - <span class="frac"><span class="top">3</span><span class="bottom">x</span></span>)² dx
+</div>
+
+<div class="question">
+<strong>Example 9:</strong> <span class="int">∫</span><span class="frac"><span class="top">x³ + 4x² - 6x + 5</span><span class="bottom">x</span></span> dx
+</div>
+
+<hr>
+
+<h2>METHOD 2: RATIONALIZE THE DENOMINATOR</h2>
+
+<div class="method-desc">
+When denominator has sum/difference of roots, multiply numerator and denominator by conjugate.
+</div>
+
+<h3>PDF Page 3, Textbook Page 118:</h3>
+
+<div class="question">
+<strong>Example 4:</strong> <span class="int">∫</span><span class="frac"><span class="top">dx</span><span class="bottom"><span class="sqrt"><span class="sqrt-content">x</span></span> + <span class="sqrt"><span class="sqrt-content">x - 2</span></span></span></span>
+<br><span class="page-ref">Method: Multiply numerator and denominator by <span class="sqrt"><span class="sqrt-content">x</span></span> - <span class="sqrt"><span class="sqrt-content">x - 2</span></span></span>
+</div>
+
+<hr>
+
+<h2>METHOD 3: SPLITTING THE EXPRESSION</h2>
+
+<div class="method-desc">
+Split the numerator or expression into simpler terms before integrating.
+</div>
+
+<h3>PDF Page 3, Textbook Page 118:</h3>
+
+<div class="question">
+<strong>Example 9:</strong> <span class="int">∫</span><span class="frac"><span class="top">x³ + 4x² - 6x + 5</span><span class="bottom">x</span></span> dx
+<br><span class="page-ref">Method: Split as ∫x² dx + 4∫x dx - 6∫dx + 5∫<span class="frac"><span class="top">1</span><span class="bottom">x</span></span> dx</span>
+</div>
+
+<hr>
+
+<h2>METHOD 4: METHOD OF SUBSTITUTION (Derivative Present)</h2>
+
+<div class="method-desc">
+When f'(x) is present in the integrand, substitute f(x) = t.<br>
+Use the formula: <span class="int">∫</span>f(x)<sup>n</sup> f'(x) dx = <span class="frac"><span class="top">[f(x)]<sup>n+1</sup></span><span class="bottom">n+1</span></span> + c
+</div>
+
+<h3>PDF Page 4, Textbook Page 119:</h3>
+
+<div class="question">
+<strong>Example 1:</strong> <span class="int">∫</span><span class="frac"><span class="top">(log x)<sup>7</sup></span><span class="bottom">x</span></span> dx
+<br><span class="page-ref">Put log x = t, then <span class="frac"><span class="top">1</span><span class="bottom">x</span></span> dx = dt</span>
+</div>
+
+<div class="question">
+<strong>Example 2:</strong> <span class="int">∫</span><span class="frac"><span class="top">1</span><span class="bottom">2x + x<sup>-n</sup></span></span> dx
+<br><span class="page-ref">Put x<sup>n</sup> + 1 = t</span>
+</div>
+
+<h3>PDF Page 5, Textbook Page 120:</h3>
+
+<div class="question">
+<strong>Example 3:</strong> <span class="int">∫</span><span class="frac"><span class="top">4x - 6</span><span class="bottom">(x² - 3x + 5)³</span></span> dx
+<br><span class="page-ref">Put x² - 3x + 5 = t, then (2x - 3)dx = dt</span>
+</div>
+
+<div class="question">
+<strong>Example 4:</strong> <span class="int">∫</span><span class="frac"><span class="top">(x + 1)(x + log x)<sup>4</sup></span><span class="bottom">-3x</span></span> dx
+<br><span class="page-ref">Put x + log x = t</span>
+</div>
+
+<div class="question">
+<strong>Example 5:</strong> <span class="int">∫</span><span class="frac"><span class="top">e<sup>3x</sup></span><span class="bottom">e<sup>3x</sup> + 1</span></span> dx
+<br><span class="page-ref">Put e<sup>3x</sup> + 1 = t</span>
+</div>
+
+<div class="question">
+<strong>Example 6:</strong> <span class="int">∫</span><span class="frac"><span class="top">1</span><span class="bottom">x(log x - 1)</span></span> dx
+<br><span class="page-ref">Put log x - 1 = t</span>
+</div>
+
+<div class="question">
+<strong>Example 7:</strong> <span class="int">∫</span><span class="frac"><span class="top">e<sup>x</sup></span><span class="bottom">e<sup>x</sup> + 1</span></span> dx
+<br><span class="page-ref">This is derivative of denominator/denominator form</span>
+</div>
+
+<div class="question">
+<strong>Example 8:</strong> <span class="int">∫</span><span class="frac"><span class="top">e<sup>x-1</sup> + x<sup>e-1</sup></span><span class="bottom">e<sup>x</sup> + x<sup>e</sup></span></span> dx
+<br><span class="page-ref">Put e<sup>x</sup> + x<sup>e</sup> = t</span>
+</div>
+
+<div class="question">
+<strong>Example 9:</strong> <span class="int">∫</span><span class="frac"><span class="top">1</span><span class="bottom">x · log x · log(log x)</span></span> dx
+<br><span class="page-ref">Put log(log x) = t</span>
+</div>
+
+<div class="question">
+<strong>Example 10:</strong> <span class="int">∫</span><span class="frac"><span class="top">10<sup>x</sup> · 10<sup>x</sup> · log 10</span><span class="bottom">10<sup>x</sup> + x<sup>10</sup></span></span> dx
+<br><span class="page-ref">Put 10<sup>x</sup> + x<sup>10</sup> = t</span>
+</div>
+
+<div class="question">
+<strong>Example 11:</strong> <span class="int">∫</span><span class="frac"><span class="top">1</span><span class="bottom">1 + e<sup>-x</sup></span></span> dx
+</div>
+
+<div class="question">
+<strong>Example 12:</strong> <span class="int">∫</span><span class="frac"><span class="top">e<sup>2x</sup> - 1</span><span class="bottom">e<sup>2x</sup> + 1</span></span> dx
+</div>
+
+<h3>PDF Page 6, Textbook Page 121:</h3>
+
+<div class="question">
+<strong>Example 13:</strong> <span class="int">∫</span><span class="frac"><span class="top">x<sup>n-1</sup></span><span class="bottom"><span class="sqrt"><span class="sqrt-content">1 + x<sup>n</sup></span></span></span></span> dx
+<br><span class="page-ref">Put x<sup>n</sup> = t</span>
+</div>
+
+<div class="question">
+<strong>Example 14:</strong> <span class="int">∫</span><span class="frac"><span class="top">3x²</span><span class="bottom"><span class="sqrt"><span class="sqrt-content">1 + x³</span></span></span></span> dx
+<br><span class="page-ref">Put 1 + x³ = t</span>
+</div>
+
+<hr>
+
+<h2>METHOD 5: SUBSTITUTION (Put what's in root as t)</h2>
+
+<div class="method-desc">
+When expression under root appears, substitute that expression = t.<br>
+Formula: <span class="int">∫</span>(ax + b)<span class="sqrt"><span class="sqrt-content">cx + d</span></span> dx
+</div>
+
+<h3>PDF Page 6, Textbook Page 121:</h3>
+
+<div class="question">
+<strong>Example 15:</strong> <span class="int">∫</span>(2x + 1)<span class="sqrt"><span class="sqrt-content">x - 4</span></span> dx
+<br><span class="page-ref">Put (x - 4) = t</span>
+</div>
+
+<div class="question">
+<strong>Example 16:</strong> <span class="int">∫</span>(5 - 3x)(2 - 3x)<sup>-1/2</sup> dx
+<br><span class="page-ref">Put 2 - 3x = t</span>
+</div>
+
+<h3>PDF Page 7, Textbook Page 122:</h3>
+
+<div class="question">
+<strong>Example 17:</strong> <span class="int">∫</span><span class="frac"><span class="top">5x² + 4x + 7</span><span class="bottom">(2x + 3)<sup>3/2</sup></span></span> dx
+<br><span class="page-ref">Put 2x + 3 = t</span>
+</div>
+
+<div class="question">
+<strong>Example 18:</strong> <span class="int">∫</span><span class="frac"><span class="top">x<sup>7</sup></span><span class="bottom">(1 + x<sup>4</sup>)²</span></span> dx
+<br><span class="page-ref">Put 1 + x<sup>4</sup> = t</span>
+</div>
+
+<hr>
+
+<h2>METHOD 6: INTEGRATION BY PARTS (u·v RULE)</h2>
+
+<div class="method-desc">
+Use the formula: <span class="int">∫</span>u · v dx = u<span class="int">∫</span>v dx - <span class="int">∫</span>[<span class="frac"><span class="top">du</span><span class="bottom">dx</span></span> · <span class="int">∫</span>v dx]dx
+<br>Use <strong>LAE rule</strong> to choose first function: <strong>L</strong>ogarithmic &gt; <strong>A</strong>lgebraic &gt; <strong>E</strong>xponential
+</div>
+
+<h3>PDF Page 15, Textbook Page 130:</h3>
+
+<div class="question">
+<strong>Example 1:</strong> <span class="int">∫</span>x · e<sup>2x</sup> dx
+<br><span class="page-ref">First function: x, Second function: e<sup>2x</sup></span>
+</div>
+
+<div class="question">
+<strong>Example 2:</strong> <span class="int">∫</span>log x dx
+<br><span class="page-ref">First function: log x, Second function: 1</span>
+</div>
+
+<div class="question">
+<strong>Example 3:</strong> <span class="int">∫</span>x³ log x dx
+<br><span class="page-ref">First function: log x, Second function: x³</span>
+</div>
+
+<div class="question">
+<strong>Example 4:</strong> <span class="int">∫</span><span class="frac"><span class="top">log(log x)</span><span class="bottom">x</span></span> dx
+<br><span class="page-ref">Put log x = t first, then use integration by parts</span>
+</div>
+
+<div class="question">
+<strong>Example 5:</strong> <span class="int">∫</span>x · 2<sup>3x</sup> dx
+<br><span class="page-ref">First function: x, Second function: 2<sup>3x</sup></span>
+</div>
+
+<hr>
+
+<h2>METHOD 7: SPECIAL TYPE - e<sup>x</sup>{f(x) + f'(x)} dx</h2>
+
+<div class="method-desc">
+Formula: <span class="int">∫</span>e<sup>x</sup>{f(x) + f'(x)} dx = e<sup>x</sup> · f(x) + c
+<br>This method is shown on <strong>PDF Page 8 bottom left, solved on right side</strong>
+</div>
+
+<h3>PDF Page 15-16, Textbook Page 130-131:</h3>
+
+<div class="question">
+<strong>Example 1:</strong> <span class="int">∫</span>e<sup>x</sup>(x · log x + <span class="frac"><span class="top">1</span><span class="bottom">x</span></span>) dx
+<br><span class="page-ref">Put f(x) = log x, f'(x) = <span class="frac"><span class="top">1</span><span class="bottom">x</span></span></span>
+</div>
+
+<div class="question">
+<strong>Example 2:</strong> <span class="int">∫</span>e<sup>x</sup><span class="frac"><span class="top">1 + x²</span><span class="bottom">(1 + x)²</span></span> dx
+</div>
+
+<div class="question">
+<strong>Example 3:</strong> <span class="int">∫</span>e<sup>x</sup><span class="frac"><span class="top">x + 3</span><span class="bottom">(x + 4)²</span></span> dx
+<br><span class="page-ref">Put f(x) = <span class="frac"><span class="top">1</span><span class="bottom">x + 4</span></span>, find f'(x)</span>
+</div>
+
+<div class="question">
+<strong>Example 5:</strong> <span class="int">∫</span>x · 2<sup>-3x</sup> dx
+</div>
+
+<hr>
+
+<h2>METHOD 8: FOUR SPECIAL FORMULAS (Page 9 Top Left)</h2>
+
+<div class="method-desc">
+<strong>Four Standard Formulas:</strong>
+<ol>
+<li><span class="int">∫</span><span class="frac"><span class="top">1</span><span class="bottom">x² - a²</span></span> dx = <span class="frac"><span class="top">1</span><span class="bottom">2a</span></span> log|<span class="frac"><span class="top">x - a</span><span class="bottom">x + a</span></span>| + c</li>
+
+<li><span class="int">∫</span><span class="frac"><span class="top">1</span><span class="bottom">a² - x²</span></span> dx = <span class="frac"><span class="top">1</span><span class="bottom">2a</span></span> log|<span class="frac"><span class="top">a + x</span><span class="bottom">a - x</span></span>| + c</li>
+
+<li><span class="int">∫</span><span class="frac"><span class="top">1</span><span class="bottom"><span class="sqrt"><span class="sqrt-content">x² + a²</span></span></span></span> dx = log|x + <span class="sqrt"><span class="sqrt-content">x² + a²</span></span>| + c</li>
+
+<li><span class="int">∫</span><span class="frac"><span class="top">1</span><span class="bottom"><span class="sqrt"><span class="sqrt-content">x² - a²</span></span></span></span> dx = log|x + <span class="sqrt"><span class="sqrt-content">x² - a²</span></span>| + c</li>
+</ol>
+</div>
+
+<h3>PDF Page 9, Textbook Page 124:</h3>
+
+<div class="question">
+<strong>Example 1:</strong> <span class="int">∫</span><span class="frac"><span class="top">1</span><span class="bottom">9x² - 4</span></span> dx
+<br><span class="page-ref">Type: x² - a² in denominator, use Formula 1</span>
+</div>
+
+<div class="question">
+<strong>Example 2:</strong> <span class="int">∫</span><span class="frac"><span class="top">1</span><span class="bottom">16 - 9x²</span></span> dx
+<br><span class="page-ref">Type: a² - x² in denominator, use Formula 2</span>
+</div>
+
+<div class="question">
+<strong>Example 3:</strong> <span class="int">∫</span><span class="frac"><span class="top">1</span><span class="bottom"><span class="sqrt"><span class="sqrt-content">9x² + 25</span></span></span></span> dx
+<br><span class="page-ref">Type: <span class="sqrt"><span class="sqrt-content">x² + a²</span></span>, use Formula 3</span>
+</div>
+
+<div class="question">
+<strong>Example 4:</strong> <span class="int">∫</span><span class="frac"><span class="top">1</span><span class="bottom"><span class="sqrt"><span class="sqrt-content">4x² - 9</span></span></span></span> dx
+<br><span class="page-ref">Type: <span class="sqrt"><span class="sqrt-content">x² - a²</span></span>, use Formula 4</span>
+</div>
+
+<div class="question">
+<strong>Example 5:</strong> <span class="int">∫</span><span class="frac"><span class="top">1</span><span class="bottom">x<span class="sqrt"><span class="sqrt-content">(log x)² - 5</span></span></span></span> dx
+<br><span class="page-ref">Put log x = t first, then use Formula 4</span>
+</div>
+
+<hr>
+
+<h2>METHOD 9: PARTIAL FRACTIONS</h2>
+
+<div class="method-desc">
+For rational functions <span class="frac"><span class="top">P(x)</span><span class="bottom">Q(x)</span></span>, factorize Q(x) and express as sum of simpler fractions.
+</div>
+
+<h3>PDF Page 19, Textbook Page 134:</h3>
+
+<div class="question">
+<strong>Example 1:</strong> <span class="int">∫</span><span class="frac"><span class="top">x - 1</span><span class="bottom">x² + 5x + 6</span></span> dx
+<br><span class="page-ref">Factorize: (x + 2)(x + 3), Use: <span class="frac"><span class="top">A</span><span class="bottom">x + 2</span></span> + <span class="frac"><span class="top">B</span><span class="bottom">x + 3</span></span></span>
+</div>
+
+<div class="question">
+<strong>Example 2:</strong> <span class="int">∫</span><span class="frac"><span class="top">x² + 2</span><span class="bottom">(x - 1)(x + 2)(x + 3)</span></span> dx
+<br><span class="page-ref">Three factors: <span class="frac"><span class="top">A</span><span class="bottom">x - 1</span></span> + <span class="frac"><span class="top">B</span><span class="bottom">x + 2</span></span> + <span class="frac"><span class="top">C</span><span class="bottom">x + 3</span></span></span>
+</div>
+
+<div class="question">
+<strong>Example 3:</strong> <span class="int">∫</span><span class="frac"><span class="top">log x</span><span class="bottom">(1 + log x)(2 + log x)</span></span> dx
+<br><span class="page-ref">Put log x = t first, then partial fractions</span>
+</div>
+
+<div class="question">
+<strong>Example 4:</strong> <span class="int">∫</span><span class="frac"><span class="top">x³ - 4x² + 3x + 11</span><span class="bottom">x² - 5x + 6</span></span> dx
+<br><span class="page-ref">Improper fraction - divide first, then use partial fractions on remainder</span>
+</div>
+
+<div class="question">
+<strong>Example 5:</strong> <span class="int">∫</span><span class="frac"><span class="top">3x + 1</span><span class="bottom">(x - 2)²(x + 2)</span></span> dx
+<br><span class="page-ref">Repeated factor: <span class="frac"><span class="top">A</span><span class="bottom">x - 2</span></span> + <span class="frac"><span class="top">B</span><span class="bottom">(x - 2)²</span></span> + <span class="frac"><span class="top">C</span><span class="bottom">x + 2</span></span></span>
+</div>
+
+<hr>
+
+<h2>METHOD 10: COMPLETING THE SQUARE</h2>
+
+<div class="method-desc">
+For integrals with quadratic expressions ax² + bx + c, complete the square to convert to standard forms.
+</div>
+
+<h3>PDF Page 10, Textbook Page 125:</h3>
+
+<div class="question">
+<strong>Example 1:</strong> <span class="int">∫</span><span class="frac"><span class="top">1</span><span class="bottom">2x² - x - 1</span></span> dx
+<br><span class="page-ref">Complete the square in denominator</span>
+</div>
+
+<div class="question">
+<strong>Example 2:</strong> <span class="int">∫</span><span class="frac"><span class="top">1</span><span class="bottom">1 + x - x²</span></span> dx
+<br><span class="page-ref">Rearrange and complete the square</span>
+</div>
+
+<h3>PDF Page 11, Textbook Page 126:</h3>
+
+<div class="question">
+<strong>Example 3:</strong> <span class="int">∫</span><span class="frac"><span class="top">e<sup>x</sup></span><span class="bottom">e<sup>2x</sup> + 6e<sup>x</sup> + 5</span></span> dx
+<br><span class="page-ref">Put e<sup>x</sup> = t first, then complete square</span>
+</div>
+
+<div class="question">
+<strong>Example 4:</strong> <span class="int">∫</span><span class="frac"><span class="top">1</span><span class="bottom"><span class="sqrt"><span class="sqrt-content">(x - 2)(x - 3)</span></span></span></span> dx
+<br><span class="page-ref">Expand and complete the square under root</span>
+</div>
+
+<div class="question">
+<strong>Example 5:</strong> <span class="int">∫</span><span class="frac"><span class="top">2x + 1</span><span class="bottom"><span class="sqrt"><span class="sqrt-content">x² + 2x + 3</span></span></span></span> dx
+<br><span class="page-ref">Express numerator as A(derivative of expression under root) + B</span>
+</div>
+
+<div class="question">
+<strong>Example 6:</strong> <span class="int">∫</span><span class="frac"><span class="top">x + 1</span><span class="bottom"><span class="sqrt"><span class="sqrt-content">x² + 3x + 2</span></span></span></span> dx
+<br><span class="page-ref">Same technique as Example 5</span>
+</div>
+
+<hr>
+
+<h2>METHOD 11: INTEGRALS OF TYPE ∫<span class="sqrt"><span class="sqrt-content">ax² + bx + c</span></span> dx</h2>
+
+<div class="method-desc">
+Complete the square and use formulas:
+<ul>
+<li><span class="int">∫</span><span class="sqrt"><span class="sqrt-content">x² + a²</span></span> dx = <span class="frac"><span class="top">x</span><span class="bottom">2</span></span><span class="sqrt"><span class="sqrt-content">x² + a²</span></span> + <span class="frac"><span class="top">a²</span><span class="bottom">2</span></span>log|x + <span class="sqrt"><span class="sqrt-content">x² + a²</span></span>| + c</li>
+
+<li><span class="int">∫</span><span class="sqrt"><span class="sqrt-content">x² - a²</span></span> dx = <span class="frac"><span class="top">x</span><span class="bottom">2</span></span><span class="sqrt"><span class="sqrt-content">x² - a²</span></span> - <span class="frac"><span class="top">a²</span><span class="bottom">2</span></span>log|x + <span class="sqrt"><span class="sqrt-content">x² - a²</span></span>| + c</li>
+</ul>
+</div>
+
+<h3>PDF Page 16-17, Textbook Page 131-132:</h3>
+
+<div class="question">
+<strong>Example 1:</strong> <span class="int">∫</span><span class="sqrt"><span class="sqrt-content">4x² + 5</span></span> dx
+</div>
+
+<div class="question">
+<strong>Example 2:</strong> <span class="int">∫</span><span class="sqrt"><span class="sqrt-content">9x² - 4</span></span> dx
+</div>
+
+<div class="question">
+<strong>Example 3:</strong> <span class="int">∫</span><span class="sqrt"><span class="sqrt-content">x² - 4x - 5</span></span> dx
+<br><span class="page-ref">Complete the square first</span>
+</div>
+
+<div class="question">
+<strong>Example 4:</strong> <span class="int">∫</span><span class="frac"><span class="top"><span class="sqrt"><span class="sqrt-content">1 + (log x)²</span></span></span><span class="bottom">x</span></span> dx
+<br><span class="page-ref">Put log x = t</span>
+</div>
+
+<div class="question">
+<strong>Example 5:</strong> <span class="int">∫</span>e<sup>x</sup><span class="sqrt"><span class="sqrt-content">e<sup>2x</sup> + 1</span></span> dx
+<br><span class="page-ref">Put e<sup>x</sup> = t</span>
+</div>
+
+<div class="question">
+<strong>Example 6:</strong> <span class="int">∫</span><span class="sqrt"><span class="sqrt-content">x² + 4x + 13</span></span> dx
+<br><span class="page-ref">Complete the square</span>
+</div>
+
+<div class="question">
+<strong>Example 7:</strong> <span class="int">∫</span><span class="sqrt"><span class="sqrt-content">x² - x + 1</span></span> dx
+</div>
+
+<hr>
+
+<h2>METHOD 12: INTEGRALS OF TYPE ∫(px + q)<span class="sqrt"><span class="sqrt-content">ax² + bx + c</span></span> dx</h2>
+
+<div class="method-desc">
+Express (px + q) = A<span class="frac"><span class="top">d</span><span class="bottom">dx</span></span>(ax² + bx + c) + B, then integrate separately.
+</div>
+
+<h3>PDF Page 17, Textbook Page 132:</h3>
+
+<div class="question">
+<strong>Example 1:</strong> <span class="int">∫</span>(3x - 2)<span class="sqrt"><span class="sqrt-content">x² + x + 1</span></span> dx
+<br><span class="page-ref">Express 3x - 2 = A(2x + 1) + B</span>
+</div>
+
+<h3>PDF Page 18, Textbook Page 133:</h3>
+
+<div class="question">
+<strong>Example 2:</strong> <span class="int">∫</span><span class="frac"><span class="top">x²</span><span class="bottom"><span class="sqrt"><span class="sqrt-content">x⁶ + 2x³ + 3</span></span></span></span> dx
+<br><span class="page-ref">Put x³ = t first</span>
+</div>
+
+<hr>
+
+<h2>METHOD 13: INTEGRALS OF TYPE ∫<span class="frac"><span class="top">px + q</span><span class="bottom">ax² + bx + c</span></span> dx</h2>
+
+<div class="method-desc">
+Express (px + q) = A<span class="frac"><span class="top">d</span><span class="bottom">dx</span></span>(ax² + bx + c) + B
+</div>
+
+<h3>PDF Page 12-13, Textbook Page 127-128:</h3>
+
+<div class="question">
+<strong>Example 1:</strong> <span class="int">∫</span><span class="frac"><span class="top">2x + 8</span><span class="bottom">x² + 6x + 13</span></span> dx
+<br><span class="page-ref">Express 2x + 8 = A(2x + 6) + B</span>
+</div>
+
+<div class="question">
+<strong>Example 2:</strong> <span class="int">∫</span><span class="frac"><span class="top">x + 1</span><span class="bottom"><span class="sqrt"><span class="sqrt-content">x² + 3x + 2</span></span></span></span> dx
+</div>
+
+<div class="question">
+<strong>Example 3:</strong> <span class="int">∫</span><span class="frac"><span class="top">2x + 1</span><span class="bottom"><span class="sqrt"><span class="sqrt-content">x² + 2x + 1</span></span></span></span> dx
+</div>
+
+<div class="question">
+<strong>Example 4:</strong> <span class="int">∫</span><span class="sqrt"><span class="sqrt-content"><span class="frac"><span class="top">1 + x</span><span class="bottom">x</span></span></span></span> dx
+</div>
+
+<hr>
+
+<h2>METHOD 14: SPECIAL TYPE <span class="frac"><span class="top">ae<sup>x</sup> + b</span><span class="bottom">ce<sup>x</sup> + d</span></span></h2>
+
+<div class="method-desc">
+Express Numerator = A(Denominator) + B(derivative of denominator)
+</div>
+
+<h3>PDF Page 8, Textbook Page 123 (Bottom):</h3>
+
+<div class="question">
+<strong>Example 1:</strong> <span class="int">∫</span><span class="frac"><span class="top">4e<sup>x</sup> - 25</span><span class="bottom">2e<sup>x</sup> - 5</span></span> dx
+<br><span class="page-ref">Express 4e<sup>x</sup> - 25 = A(2e<sup>x</sup> - 5) + B(2e<sup>x</sup>)</span>
+</div>
+
+<hr>
+
+<h2>EXERCISE QUESTIONS CLASSIFICATION</h2>
+
+<h3>Exercise 5.1 (PDF Page 4, Textbook Page 119):</h3>
+<div class="question">
+Questions (i) to (v): <strong>Direct Integration & Substitution</strong><br>
+Questions (vi) to (viii): <strong>Finding f(x) given f'(x) and initial conditions</strong>
+</div>
+
+<h3>Exercise 5.2 (PDF Page 8, Textbook Page 123):</h3>
+<div class="question">
+All questions: <strong>Various Substitution Methods</strong>
+</div>
+
+<h3>Exercise 5.3 (PDF Page 8, Textbook Page 123):</h3>
+<div class="question">
+All questions: <strong>Special type <span class="frac"><span class="top">ae<sup>x</sup> + b</span><span class="bottom">ce<sup>x</sup> + d</span></span></strong>
+</div>
+
+<h3>Exercise 5.4 (PDF Page 14, Textbook Page 129):</h3>
+<div class="question">
+All questions: <strong>Four special formulas or completing the square</strong>
+</div>
+
+<h3>Exercise 5.5 (PDF Page 15, Textbook Page 130):</h3>
+<div class="question">
+All questions: <strong>Integration by Parts</strong>
+</div>
+
+<h3>Exercise 5.6 (PDF Page 20, Textbook Page 135):</h3>
+<div class="question">
+All questions: <strong>Partial Fractions</strong>
+</div>
+
+<h3>Miscellaneous Exercise (PDF Pages 22-25, Textbook Pages 137-140):</h3>
+<div class="question">
+Contains <strong>mixed questions from all methods</strong> - students should practice identifying the correct method.
+</div>
+
+<hr>
+
+<h2>HOW TO IDENTIFY THE METHOD:</h2>
+
+<div style="background-color: #fff3cd; padding: 15px; border-left: 5px solid #ffc107; margin: 20px 0;">
+<ol>
+<li><strong>Derivative present?</strong> → Method of Substitution (put f(x) = t)</li>
+<li><strong>Root present?</strong> → Put root expression = t OR use formulas for <span class="sqrt"><span class="sqrt-content">x² ± a²</span></span></li>
+<li><strong>Product of two functions?</strong> → Integration by Parts</li>
+<li><strong>Rational function with factors in denominator?</strong> → Partial Fractions</li>
+<li><strong>Quadratic in denominator/root?</strong> → Complete the square or use formulas</li>
+<li><strong>e<sup>x</sup> with sum?</strong> → Check for e<sup>x</sup>{f(x) + f'(x)} form</li>
+<li><strong><span class="frac"><span class="top">1</span><span class="bottom">x² ± a²</span></span> or <span class="frac"><span class="top">1</span><span class="bottom"><span class="sqrt"><span class="sqrt-content">x² ± a²</span></span></span></span>?</strong> → Use four special formulas</li>
+<li><strong>Sum/difference of roots in denominator?</strong> → Rationalize</li>
+</ol>
+</div>
+
+<p style="text-align: center; margin-top: 40px; color: #7f8c8d; font-size: 18px;">
+<strong>Shreyas Sir</strong><br>
+<em>Document prepared for 12th Commerce Students - Integration Chapter</em>
+</p>
+
+</body>
+</html>
